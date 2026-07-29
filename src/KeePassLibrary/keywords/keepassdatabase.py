@@ -3,14 +3,13 @@ from KeePassLibrary.base import PyKeePass, keyword, LibraryComponent, Group
 from pykeepass.pykeepass import create_database
 from KeePassLibrary.errors import DatabaseNotOpened
 from KeePassLibrary.utils.types import Secret
-from typing import Optional, Union
 
 
 class KeePassDatabase(LibraryComponent):
 
     @keyword(tags=("DatabaseControl", "Getter", "Secret"))
-    def open_keepass_database(self, filename: str, password: Optional[Union[str, Secret]] = None, keyfile: Optional[str] = None,
-                              transformed_key: Optional[bytes] = None) -> None:
+    def open_keepass_database(self, filename: str, password: str | Secret | None = None, keyfile: str | None = None,
+                              transformed_key: bytes | None = None) -> None:
         """Opens the specified KeePass database ``filename`` using the credentials provided.
 
         The ``filename`` argument specifies the location of the KeePass database
@@ -31,7 +30,7 @@ class KeePassDatabase(LibraryComponent):
 
         - Updated in KeePassLibrary 0.12, Support for Robot Framework 7.4 `Secret` variable type
         """
-        s_password: Optional[str] = None
+        s_password: str | None = None
         if isinstance(password, Secret):
             s_password = password.value
         elif isinstance(password, str):
@@ -49,8 +48,8 @@ class KeePassDatabase(LibraryComponent):
                            transformed_key)
 
     @keyword(tags=("DatabaseControl", "Getter", "Create", "Secret"))
-    def create_keepass_database(self, filename: str, password: Optional[Union[str, Secret]] = None, keyfile: Optional[str] = None,
-                                transformed_key: Optional[bytes] = None) -> None:
+    def create_keepass_database(self, filename: str, password: str | Secret | None = None, keyfile: str | None = None,
+                                transformed_key: bytes | None = None) -> None:
         """Creates a KeePass database ``filename`` using the credentials provided.
 
         The ``filename`` argument specifies the location of the KeePass database
@@ -71,7 +70,7 @@ class KeePassDatabase(LibraryComponent):
 
         - New in KeePassLibrary 0.12
         """
-        s_password: Optional[str] = None
+        s_password: str | None = None
         if isinstance(password, Secret):
             s_password = password.value
         elif isinstance(password, str):
@@ -95,7 +94,7 @@ class KeePassDatabase(LibraryComponent):
             self.database = None
 
     @keyword(tags=("DatabaseControl", "Setter"))
-    def save_keepass_database(self, filename: Optional[str] = None, transformed_key: Optional[bytes] = None) -> None:
+    def save_keepass_database(self, filename: str | None = None, transformed_key: bytes | None = None) -> None:
         """Save the content of the currently open KeePass database.
 
         | =Parameter=         | =Description=                              |

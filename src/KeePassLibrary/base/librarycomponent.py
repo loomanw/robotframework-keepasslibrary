@@ -2,24 +2,23 @@ import os
 from robot.api import logger
 from robot.libraries.BuiltIn import BuiltIn, RobotNotRunningError
 from .context import ContextAware
-from typing import Optional
 
 
 class LibraryComponent(ContextAware):
-    def info(self, msg: str, html: Optional[bool] = False) -> None:
+    def info(self, msg: str, html: bool | None = False) -> None:
         logger.info(msg, bool(html))
 
-    def debug(self, msg: str, html: Optional[bool] = False) -> None:
+    def debug(self, msg: str, html: bool | None = False) -> None:
         logger.debug(msg, bool(html))
 
-#     def log(self, msg: str, level: str = "INFO", html: bool = False):
+#     def log(self, msg: str, level: str = "INFO", html: bool | None = False):
 #         if not is_noney(level):
 #             logger.write(msg, level.upper(), html)
 
-    def warn(self, msg: str, html: Optional[bool] = False) -> None:
+    def warn(self, msg: str, html: bool | None = False) -> None:
         logger.warn(msg, bool(html))
 
-    def log_source(self, loglevel: Optional[str] = "INFO") -> None:
+    def log_source(self, loglevel: str | None = "INFO") -> None:
         self.ctx.log_source(loglevel)
 
     @property

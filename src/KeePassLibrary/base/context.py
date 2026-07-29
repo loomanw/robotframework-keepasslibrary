@@ -1,5 +1,4 @@
 from pykeepass import PyKeePass
-from typing import Union
 
 
 class ContextAware:
@@ -12,10 +11,10 @@ class ContextAware:
         self.ctx = ctx
 
     @property
-    def database(self) -> Union[PyKeePass, None]:
+    def database(self) -> PyKeePass | None:
         db: PyKeePass = self.ctx.database
         return db
 
     @database.setter
-    def database(self, value: Union[PyKeePass, None]) -> None:
+    def database(self, value: PyKeePass | None) -> None:
         self.ctx.database = value

@@ -55,7 +55,7 @@ Get KeePass Database Entry
 
 ---
 ### Versions:
- - `0.14.0` Dropped Python 3.8 and 3.9 support
+ - `0.14.0` Dropped Python 3.8 and 3.9 support, refactoring [PEP604](https://peps.python.org/pep-0604/)
  - `0.13.0` Updated supported Robot Framework, Python and dependency versions
  - `0.12.0` New keywords, Robot Framework 7.4 secret variable support
  - `0.11.0` Updated supported Python versions to include Python 3.14, Updated dependencies, refactoring for deprecated pykeepass functions

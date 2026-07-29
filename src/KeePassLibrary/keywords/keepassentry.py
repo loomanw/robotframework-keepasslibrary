@@ -4,7 +4,7 @@ from KeePassLibrary.errors import EntryInvalid, AttachmentInvalid, DatabaseNotOp
 from KeePassLibrary.utils import prepare_set_timezone, convert_datetime_timezone
 from KeePassLibrary.utils.data_types import TimeZone
 from KeePassLibrary.utils.types import Secret, ROBOT_FRAMEWORK_SUPPORTS_SECRET
-from typing import List, Union, Dict, Optional
+from typing import List, Dict
 
 
 class KeePassEntry(LibraryComponent):
@@ -14,13 +14,13 @@ class KeePassEntry(LibraryComponent):
     def add_entry(self,
                   destination_group: Group,
                   title: str,
-                  username: Optional[str] = None,
-                  password: Union[str, Secret, None] = None,
-                  url: Optional[str] = None,
-                  notes: Optional[str] = None,
-                  tags: Optional[list] = None,
-                  icon: Optional[str] = None,
-                  force_creation: Optional[bool] = False) -> Entry:
+                  username: str | None = None,
+                  password: str | Secret | None = None,
+                  url: str | None = None,
+                  notes: str | None = None,
+                  tags: List | None = None,
+                  icon: str | None = None,
+                  force_creation: bool | None = False) -> Entry:
         """Inserts a new entry with name ``title`` into an existing ``destination_group``.
         | =Parameter=           | =Description=                                          |
         | ``destination_group`` | specifies the parent group of the new entry            |
@@ -130,7 +130,7 @@ class KeePassEntry(LibraryComponent):
 
     # ---------- Password ----------
     @keyword(tags=("Getter", "Entry", "Secret"))
-    def get_entry_password(self, entry: Entry, secret: bool = False) -> Union[str, Secret]:
+    def get_entry_password(self, entry: Entry, secret: bool = False) -> str | Secret:
         """Return the password value of the supplied KeePass ``entry``.
 
         Example:
@@ -155,7 +155,7 @@ class KeePassEntry(LibraryComponent):
             raise EntryInvalid('Invalid KeePass Entry.')
 
     @keyword(tags=("Setter", "Entry", "Secret"))
-    def set_entry_password(self, entry: Entry, value: Union[str, Secret]) -> None:
+    def set_entry_password(self, entry: Entry, value: str | Secret) -> None:
         """Set the Password value of the supplied KeePass ``entry`` to the given ``value``.
 
         Example:
@@ -271,7 +271,7 @@ class KeePassEntry(LibraryComponent):
 
     # ---------- Tags (not implemented) ----------
     @keyword(tags=("Getter", "Entry"))
-    def get_entry_tags(self, entry: Entry) -> List[Optional[str]]:
+    def get_entry_tags(self, entry: Entry) -> List[str | None]:
         """Return a list with tags of the supplied KeePass ``entry``.
 
         Example:
@@ -281,7 +281,7 @@ class KeePassEntry(LibraryComponent):
         New in KeePassLibrary 0.3
         """
         if isinstance(entry, Entry):
-            tags: List[Optional[str]] = []
+            tags: List[str | None] = []
             for tag in entry.tags:
                 tags.append(tag)
             return tags
@@ -289,7 +289,7 @@ class KeePassEntry(LibraryComponent):
             raise EntryInvalid('Invalid KeePass Entry.')
 
     @keyword(tags=("Setter", "Entry"))
-    def set_entry_tags(self, entry: Entry, value: Union[str, List[str]]) -> None:
+    def set_entry_tags(self, entry: Entry, value: str | List[str]) -> None:
         """Set the tags value of the supplied KeePass ``entry`` to the given ``value``.
 
         Example1:
@@ -533,7 +533,7 @@ class KeePassEntry(LibraryComponent):
             raise EntryInvalid('Invalid KeePass Entry.')
 
     @keyword(tags=("Assertion", "Entry"))
-    def entry_should_be_expired(self, entry: Entry, msg: Optional[str] = None) -> None:
+    def entry_should_be_expired(self, entry: Entry, msg: str | None = None) -> None:
         """Fails if the specified entry is not expired.
 
         Example:
@@ -551,7 +551,7 @@ class KeePassEntry(LibraryComponent):
             raise EntryInvalid('Invalid KeePass Entry.')
 
     @keyword(tags=("Assertion", "Entry"))
-    def entry_should_not_be_expired(self, entry: Entry, msg: Optional[str] = None) -> None:
+    def entry_should_not_be_expired(self, entry: Entry, msg: str | None = None) -> None:
         """Fails if the specified entry is expired.
 
         Example:
@@ -932,7 +932,7 @@ class KeePassEntry(LibraryComponent):
             raise EntryInvalid('Invalid KeePass Entry.')
 
     @keyword(tags=("Assertion", "Entry"))
-    def entry_should_contain_attachment(self, entry: Entry, filename: str, msg: Optional[str] = None) -> None:
+    def entry_should_contain_attachment(self, entry: Entry, filename: str, msg: str | None = None) -> None:
         """Fails if the given ``filename`` is not present as ``entry`` attachment.
 
         | =Parameter=  | =Description=        |
@@ -959,7 +959,7 @@ class KeePassEntry(LibraryComponent):
             raise EntryInvalid('Invalid KeePass Entry.')
 
     @keyword(tags=("Assertion", "Entry"))
-    def entry_should_not_contain_attachment(self, entry: Entry, filename: str, msg: Optional[str] = None) -> None:
+    def entry_should_not_contain_attachment(self, entry: Entry, filename: str, msg: str | None = None) -> None:
         """Fails if the given ``filename`` is present as ``entry`` attachment.
 
         | =Parameter=  | =Description=        |

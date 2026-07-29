@@ -6,7 +6,7 @@ from KeePassLibrary.errors import GroupInvalid
 from KeePassLibrary.errors import DatabaseNotOpened
 from KeePassLibrary.utils import prepare_set_timezone, convert_datetime_timezone
 from KeePassLibrary.utils.data_types import TimeZone
-from typing import Optional, List
+from typing import List
 
 
 class KeePassGroup(LibraryComponent):
@@ -245,7 +245,7 @@ class KeePassGroup(LibraryComponent):
 
     # ---------- Touch ----------
     @keyword(tags=("Setter", "Group"))
-    def touch_group(self, group: Group, modify: Optional[bool] = False) -> None:
+    def touch_group(self, group: Group, modify: bool | None = False) -> None:
         """Touch the supplied KeePass ``group``.
 
         | =Parameter= | =Description=            |
@@ -351,7 +351,7 @@ class KeePassGroup(LibraryComponent):
             raise GroupInvalid('Invalid KeePass Group.')
 
     @keyword(tags=("Assertion", "Group"))
-    def group_should_be_expired(self, group: Group, msg: Optional[str] = None) -> None:
+    def group_should_be_expired(self, group: Group, msg: str | None = None) -> None:
         """Fails if the specified group is not expired.
 
         Example:
@@ -369,7 +369,7 @@ class KeePassGroup(LibraryComponent):
             raise GroupInvalid('Invalid KeePass Group.')
 
     @keyword(tags=("Assertion", "Group"))
-    def group_should_not_be_expired(self, group: Group, msg: Optional[str] = None) -> None:
+    def group_should_not_be_expired(self, group: Group, msg: str | None = None) -> None:
         """Fails if the specified group is expired.
 
         Example:
@@ -397,7 +397,7 @@ class KeePassGroup(LibraryComponent):
     #         raise GroupInvalid('Invalid KeePass Group.')
 
     @keyword(tags=("Getter", "Group"))
-    def get_group_entries(self, group: Group) -> List[Optional[Entry]]:
+    def get_group_entries(self, group: Group) -> List[Entry | None]:
         """Returns a list of entries from the supplied KeePass ``group``.
 
         Example:
@@ -407,7 +407,7 @@ class KeePassGroup(LibraryComponent):
         New in KeePassLibrary 0.3
         """
         if isinstance(group, Group):
-            entries: List[Optional[Entry]] = []
+            entries: List[Entry | None] = []
             for entry in group.entries:
                 entries.append(entry)
             return entries
@@ -475,7 +475,7 @@ class KeePassGroup(LibraryComponent):
             raise GroupInvalid('Invalid KeePass Group.')
 
     @keyword(tags=("Getter", "Group"))
-    def get_group_subgroups(self, group: Group) -> List[Optional[Group]]:
+    def get_group_subgroups(self, group: Group) -> List[Group | None]:
         """Returns a list of subgroups from the supplied KeePass ``group``.
 
         Example:
@@ -485,7 +485,7 @@ class KeePassGroup(LibraryComponent):
         New in KeePassLibrary 0.3
         """
         if isinstance(group, Group):
-            subgroups: List[Optional[Group]] = []
+            subgroups: List[Group | None] = []
             for subgroup in group.subgroups:
                 subgroups.append(subgroup)
             return subgroups
@@ -546,8 +546,8 @@ class KeePassGroup(LibraryComponent):
     def add_group(self,
                   destination_group: Group,
                   group_name: str,
-                  icon: Optional[str] = None,
-                  notes: Optional[str] = None,) -> Group:
+                  icon: str | None = None,
+                  notes: str | None = None,) -> Group:
         """Inserts a new group with name ``group_name`` into an existing ``destination_group``.
 
         | =Parameter=           | =Description=                               |

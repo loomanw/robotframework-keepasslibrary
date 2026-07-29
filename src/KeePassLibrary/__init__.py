@@ -1,7 +1,7 @@
 from robotlibcore import DynamicCore
 from pykeepass import PyKeePass
-from typing import Any, Union
-from typing_extensions import Self
+from typing import Any
+from typing_extensions import Self  # >= 3.11
 from robot.api.deco import library
 
 from KeePassLibrary.keywords import (
@@ -168,7 +168,7 @@ class KeePassLibrary(DynamicCore):
     ROBOT_LIBRARY_VERSION = __version__
 
     def __init__(self) -> None:
-        self._database: Union[PyKeePass, None] = None
+        self._database: PyKeePass | None = None
         libraries = [
             KeePassDatabase(self),
             KeePassEntry(self),
@@ -198,9 +198,9 @@ class KeePassLibrary(DynamicCore):
         return str(DynamicCore.get_keyword_documentation(self, name))
 
     @property
-    def database(self) -> Union[PyKeePass, None]:
+    def database(self) -> PyKeePass | None:
         return self._database
 
     @database.setter
-    def database(self, value: Union[PyKeePass, None]) -> None:
+    def database(self, value: PyKeePass | None) -> None:
         self._database = value
