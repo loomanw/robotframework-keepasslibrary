@@ -1,7 +1,7 @@
 # Requirements needed for KeePassLibrary development but not by end users.
 flake8 >= 7.4.1
 pytest >= 9.0.2
-invoke >= 3.0.0
+invoke >= 3.0.3
 
 # Requirement needed for robotframework
 robotframework-robocop >= 9.1.0,<10.0.0
