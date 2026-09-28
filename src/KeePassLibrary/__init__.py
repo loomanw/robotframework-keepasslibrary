@@ -1,22 +1,20 @@
-from robotlibcore import DynamicCore
-from pykeepass import PyKeePass
 from typing import Any
-from typing_extensions import Self  # >= 3.11
+
+from pykeepass import PyKeePass
 from robot.api.deco import library
+from robotlibcore import DynamicCore
+from typing_extensions import Self  # >= 3.11
 
 from KeePassLibrary.keywords import (
     KeePassDatabase,
-    KeePassEntry,
     KeePassEntries,
+    KeePassEntry,
     KeePassGroup,
-    KeePassGroups
+    KeePassGroups,
 )
 
 # Importing this directly from .utils break the stub type checks
-from .utils.data_types import (
-    RegExpFlags, keepass_entry, keepass_group
-)
-
+from .utils.data_types import RegExpFlags, keepass_entry, keepass_group
 from .version import __version__ as VERSION
 
 __version__ = VERSION
@@ -187,7 +185,7 @@ class KeePassLibrary(DynamicCore):
     def run_keyword(self, name: str, args: tuple, kwargs: dict) -> Any:  # type: ignore[override]
         try:
             return DynamicCore.run_keyword(self, name, args, kwargs)
-        except Exception:
+        except Exception:  # noqa: TRY203
             raise
 
     def get_keyword_tags(self, name: str) -> list:

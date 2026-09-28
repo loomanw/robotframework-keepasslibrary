@@ -3,7 +3,7 @@ from pathlib import Path
 
 from invoke import task
 from rellu import Version
-from rellu.tasks import clean  # noqa
+from rellu.tasks import clean
 from robot.libdoc import libdoc
 
 assert Path.cwd() == Path(__file__).parent

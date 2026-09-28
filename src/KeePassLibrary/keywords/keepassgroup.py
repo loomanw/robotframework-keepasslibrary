@@ -1,12 +1,10 @@
 """Library components."""
 from pykeepass import Entry
 
-from KeePassLibrary.base import keyword, LibraryComponent, Group, datetime
-from KeePassLibrary.errors import GroupInvalid
-from KeePassLibrary.errors import DatabaseNotOpened
-from KeePassLibrary.utils import prepare_set_timezone, convert_datetime_timezone
+from KeePassLibrary.base import Group, LibraryComponent, datetime, keyword
+from KeePassLibrary.errors import DatabaseNotOpened, GroupInvalid
+from KeePassLibrary.utils import convert_datetime_timezone, prepare_set_timezone
 from KeePassLibrary.utils.data_types import TimeZone
-from typing import List
 
 
 class KeePassGroup(LibraryComponent):
@@ -397,7 +395,7 @@ class KeePassGroup(LibraryComponent):
     #         raise GroupInvalid('Invalid KeePass Group.')
 
     @keyword(tags=("Getter", "Group"))
-    def get_group_entries(self, group: Group) -> List[Entry | None]:
+    def get_group_entries(self, group: Group) -> list[Entry | None]:
         """Returns a list of entries from the supplied KeePass ``group``.
 
         Example:
@@ -407,7 +405,7 @@ class KeePassGroup(LibraryComponent):
         New in KeePassLibrary 0.3
         """
         if isinstance(group, Group):
-            entries: List[Entry | None] = []
+            entries: list[Entry | None] = []
             for entry in group.entries:
                 entries.append(entry)
             return entries
@@ -475,7 +473,7 @@ class KeePassGroup(LibraryComponent):
             raise GroupInvalid('Invalid KeePass Group.')
 
     @keyword(tags=("Getter", "Group"))
-    def get_group_subgroups(self, group: Group) -> List[Group | None]:
+    def get_group_subgroups(self, group: Group) -> list[Group | None]:
         """Returns a list of subgroups from the supplied KeePass ``group``.
 
         Example:
@@ -485,7 +483,7 @@ class KeePassGroup(LibraryComponent):
         New in KeePassLibrary 0.3
         """
         if isinstance(group, Group):
-            subgroups: List[Group | None] = []
+            subgroups: list[Group | None] = []
             for subgroup in group.subgroups:
                 subgroups.append(subgroup)
             return subgroups

@@ -1,10 +1,16 @@
 """Library components."""
-from KeePassLibrary.base import keyword, LibraryComponent, Entry, datetime, Group
-from KeePassLibrary.errors import EntryInvalid, AttachmentInvalid, DatabaseNotOpened, GroupInvalid, RobotframeworkVersionInvalid
-from KeePassLibrary.utils import prepare_set_timezone, convert_datetime_timezone
+
+from KeePassLibrary.base import Entry, Group, LibraryComponent, datetime, keyword
+from KeePassLibrary.errors import (
+    AttachmentInvalid,
+    DatabaseNotOpened,
+    EntryInvalid,
+    GroupInvalid,
+    RobotframeworkVersionInvalid,
+)
+from KeePassLibrary.utils import convert_datetime_timezone, prepare_set_timezone
 from KeePassLibrary.utils.data_types import TimeZone
-from KeePassLibrary.utils.types import Secret, ROBOT_FRAMEWORK_SUPPORTS_SECRET
-from typing import List, Dict
+from KeePassLibrary.utils.types import ROBOT_FRAMEWORK_SUPPORTS_SECRET, Secret
 
 
 class KeePassEntry(LibraryComponent):
@@ -18,7 +24,7 @@ class KeePassEntry(LibraryComponent):
                   password: str | Secret | None = None,
                   url: str | None = None,
                   notes: str | None = None,
-                  tags: List | None = None,
+                  tags: list | None = None,
                   icon: str | None = None,
                   force_creation: bool | None = False) -> Entry:
         """Inserts a new entry with name ``title`` into an existing ``destination_group``.
@@ -271,7 +277,7 @@ class KeePassEntry(LibraryComponent):
 
     # ---------- Tags (not implemented) ----------
     @keyword(tags=("Getter", "Entry"))
-    def get_entry_tags(self, entry: Entry) -> List[str | None]:
+    def get_entry_tags(self, entry: Entry) -> list[str | None]:
         """Return a list with tags of the supplied KeePass ``entry``.
 
         Example:
@@ -281,7 +287,7 @@ class KeePassEntry(LibraryComponent):
         New in KeePassLibrary 0.3
         """
         if isinstance(entry, Entry):
-            tags: List[str | None] = []
+            tags: list[str | None] = []
             for tag in entry.tags:
                 tags.append(tag)
             return tags
@@ -289,7 +295,7 @@ class KeePassEntry(LibraryComponent):
             raise EntryInvalid('Invalid KeePass Entry.')
 
     @keyword(tags=("Setter", "Entry"))
-    def set_entry_tags(self, entry: Entry, value: str | List[str]) -> None:
+    def set_entry_tags(self, entry: Entry, value: str | list[str]) -> None:
         """Set the tags value of the supplied KeePass ``entry`` to the given ``value``.
 
         Example1:
@@ -455,7 +461,7 @@ class KeePassEntry(LibraryComponent):
             raise EntryInvalid('Invalid KeePass Entry.')
 
     @keyword(tags=("Getter", "Entry"))
-    def get_entry_custom_properties(self, entry: Entry) -> Dict[str, str]:
+    def get_entry_custom_properties(self, entry: Entry) -> dict[str, str]:
         """Return a dictionary with all custom properties of the supplied KeePass ``entry``.
 
         Example:
@@ -465,7 +471,7 @@ class KeePassEntry(LibraryComponent):
         New in KeePassLibrary 0.3
         """
         if isinstance(entry, Entry):
-            properties: Dict[str, str] = {}
+            properties: dict[str, str] = {}
             custom_properties = entry.custom_properties
             for key in custom_properties:
                 properties.update({str(key): str(custom_properties[key])})
@@ -816,7 +822,7 @@ class KeePassEntry(LibraryComponent):
 
     # ---------- Attachments (not implemented) ----------
     @keyword(tags=("Getter", "Entry"))
-    def get_entry_attachments(self, entry: Entry) -> List[str]:
+    def get_entry_attachments(self, entry: Entry) -> list[str]:
         """Returns a list with filenames attached to the supplied KeePass ``entry``.
 
         | =Parameter= | =Description=         |

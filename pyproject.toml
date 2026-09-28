@@ -47,6 +47,7 @@ dev = [
     "flake8>=7.4.1",
     "mypy>=2.3.1",
     "pytest>=9.1.1",
+    "ruff>=0.16.9",
     "robotframework-robocop>=9.1.0,<10.0.0",
     "invoke>=3.0.3",
     "rellu>=2.0.2"
@@ -124,4 +125,20 @@ exclude = [
     "^tasks\\.py$",  # TOML's double-quoted strings require escaping backslashes
     "build",
     ".venv",
+]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+ignore = [
+    "N999",
+    "PERF402",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = [
+    "W605",
+    "F401",
+    "PYI036",
 ]

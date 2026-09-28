@@ -1,6 +1,7 @@
 """Library components."""
-from KeePassLibrary.base import PyKeePass, keyword, LibraryComponent, Group
 from pykeepass.pykeepass import create_database
+
+from KeePassLibrary.base import Group, LibraryComponent, PyKeePass, keyword
 from KeePassLibrary.errors import DatabaseNotOpened
 from KeePassLibrary.utils.types import Secret
 

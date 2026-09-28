@@ -1,6 +1,8 @@
 import os
+
 from robot.api import logger
 from robot.libraries.BuiltIn import BuiltIn, RobotNotRunningError
+
 from .context import ContextAware
 
 

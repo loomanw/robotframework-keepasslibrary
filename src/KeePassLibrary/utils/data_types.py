@@ -1,5 +1,6 @@
 import re
 from enum import Enum
+
 from KeePassLibrary.base import Entry, Group
 from KeePassLibrary.errors import RegExpFlagsInvalid
 

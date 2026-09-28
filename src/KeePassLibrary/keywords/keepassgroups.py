@@ -1,12 +1,9 @@
 """Library components."""
 # from mypy.stubgen import EMPTY
 
-from KeePassLibrary.base import keyword, LibraryComponent, UUID, Group
+from KeePassLibrary.base import UUID, Group, LibraryComponent, keyword
 from KeePassLibrary.errors import DatabaseNotOpened
-from typing import List, Dict
-from KeePassLibrary.utils.data_types import (
-    RegExpFlags
-)
+from KeePassLibrary.utils.data_types import RegExpFlags
 
 
 class KeePassGroups(LibraryComponent):
@@ -21,7 +18,7 @@ class KeePassGroups(LibraryComponent):
                    history: bool | None = False,
                    first: bool | None = False,
                    regex: bool | None = False,
-                   flags: RegExpFlags | None = None) -> List[Group]:
+                   flags: RegExpFlags | None = None) -> list[Group]:
         """Return a list of groups in the open KeePass database matching the given arguments.
 
         The ``recursive`` argument can be set ``True`` this enables recursive searching, default value is False.\n
@@ -48,9 +45,9 @@ class KeePassGroups(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_groups: List[Group] = []
+            return_groups: list[Group] = []
             l_path = None
-            kwargs: Dict[str, UUID] = {}
+            kwargs: dict[str, UUID] = {}
             if uuid is not None:
                 kwargs.update({'uuid': UUID('urn:uuid:' + uuid)})
             if path is not None:
@@ -75,7 +72,7 @@ class KeePassGroups(LibraryComponent):
             return return_groups
 
     @keyword(tags=("Getter", "Groups"))
-    def get_groups_all(self) -> List[Group | None]:
+    def get_groups_all(self) -> list[Group | None]:
         """Return a list of all groups in the open KeePass database.
 
         See the `Entries and Groups` section for more information about Entries and Groups.\n
@@ -86,7 +83,7 @@ class KeePassGroups(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            all_groups: List[Group | None] = []
+            all_groups: list[Group | None] = []
             for group in self.get_groups(recursive=True,
                                          name='.*',
                                          regex=True):
@@ -95,7 +92,7 @@ class KeePassGroups(LibraryComponent):
 
     @keyword(tags=("Getter", "Groups"))
     def get_groups_by_name(self, name: str, regex: bool | None = False, flags: RegExpFlags | None = None,
-                           group: Group | None = None, first: bool | None = False) -> List[Group]:
+                           group: Group | None = None, first: bool | None = False) -> list[Group]:
         """Return a list of groups in the open KeePass database
         matching the given string.
 
@@ -108,7 +105,7 @@ class KeePassGroups(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_groups: List[Group] = []
+            return_groups: list[Group] = []
             return_groups = self.get_groups(recursive=True,
                                             name=name,
                                             regex=regex,
@@ -119,7 +116,7 @@ class KeePassGroups(LibraryComponent):
 
     @keyword(tags=("Getter", "Groups"))
     def get_groups_by_path(self, path: str, regex: bool | None = False, flags: RegExpFlags | None = None,
-                           group: Group | None = None, first: bool | None = False) -> List[Group]:
+                           group: Group | None = None, first: bool | None = False) -> list[Group]:
         """Return a list of groups in the open KeePass database
         matching the given path.
 
@@ -131,7 +128,7 @@ class KeePassGroups(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_groups: List[Group] = []
+            return_groups: list[Group] = []
             return_groups = self.get_groups(recursive=True,
                                             path=path,
                                             regex=regex,
@@ -142,7 +139,7 @@ class KeePassGroups(LibraryComponent):
 
     @keyword(tags=("Getter", "Groups"))
     def get_groups_by_uuid(self, uuid: str, regex: bool | None = False, flags: RegExpFlags | None = None,
-                           group: Group | None = None, history: bool | None = False, first: bool | None = False) -> List[Group]:
+                           group: Group | None = None, history: bool | None = False, first: bool | None = False) -> list[Group]:
         """Return a list of groups in the open KeePass database
         matching the given uuid.
 
@@ -154,7 +151,7 @@ class KeePassGroups(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_groups: List[Group] = []
+            return_groups: list[Group] = []
             return_groups = self.get_groups(recursive=True,
                                             uuid=uuid,
                                             regex=regex,
@@ -166,7 +163,7 @@ class KeePassGroups(LibraryComponent):
 
     @keyword(tags=("Getter", "Groups"))
     def get_groups_by_notes(self, notes: str, regex: bool | None = False, flags: RegExpFlags | None = None,
-                            group: Group | None = None, history: bool | None = False, first: bool | None = False) -> List[Group]:
+                            group: Group | None = None, history: bool | None = False, first: bool | None = False) -> list[Group]:
         """Return a list of groups in the open KeePass database
         matching the given notes.
 
@@ -178,7 +175,7 @@ class KeePassGroups(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_groups: List[Group] = []
+            return_groups: list[Group] = []
             return_groups = self.get_groups(recursive=True,
                                             notes=notes,
                                             regex=regex,

@@ -48,8 +48,8 @@ except ImportError:
 
         New in Robot Framework 7.4.
 
-        __ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#secret-type
-        __ http://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#secret-variables
+        __ https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#secret-type
+        __ https://robotframework.org/robotframework/latest/RobotFrameworkUserGuide.html#secret-variables
         """
 
         def __init__(self, value: str):

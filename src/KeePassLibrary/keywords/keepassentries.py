@@ -1,11 +1,9 @@
 """Library components."""
-from KeePassLibrary.base import keyword, LibraryComponent, UUID, Entry, Group
-from KeePassLibrary.errors import DatabaseNotOpened
 from robot.utils import is_truthy
-from typing import List, Dict
-from KeePassLibrary.utils.data_types import (
-    RegExpFlags
-)
+
+from KeePassLibrary.base import UUID, Entry, Group, LibraryComponent, keyword
+from KeePassLibrary.errors import DatabaseNotOpened
+from KeePassLibrary.utils.data_types import RegExpFlags
 
 
 class KeePassEntries(LibraryComponent):
@@ -25,7 +23,7 @@ class KeePassEntries(LibraryComponent):
                     url: str | None = None,
                     notes: str | None = None,
                     uuid: str | None = None,
-                    string: Dict[str, str] | None = None) -> List[Entry | None]:
+                    string: dict[str, str] | None = None) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given arguments.\n
 
         The ``history`` argument can be set to ``True`` to include history entries in the search, default value is False.\n
@@ -68,11 +66,11 @@ class KeePassEntries(LibraryComponent):
                 c_uuid = UUID('urn:uuid:' + uuid)
                 kwargs['uuid'] = c_uuid
             if string is not None:
-                d_string: Dict[str, str] = string
+                d_string: dict[str, str] = string
                 kwargs['string'] = d_string  # type: ignore[assignment]
             if path is not None:
                 l_path = str(path).split('/')
-            return_entries: List[Entry | None]
+            return_entries: list[Entry | None]
             return_entries = self.database.find_entries(recursive=recursive,
                                                         path=l_path,
                                                         group=group,
@@ -89,7 +87,7 @@ class KeePassEntries(LibraryComponent):
             return return_entries
 
     @keyword(tags=("Getter", "Entries"))
-    def get_entries_all(self) -> List[Entry | None]:
+    def get_entries_all(self) -> list[Entry | None]:
         """Return a list of all entries in the open KeePass database.\n
 
         See the `Entries and Groups` section for more information about Entries and Groups.\n
@@ -100,7 +98,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            all_entries: List[Entry | None] = []
+            all_entries: list[Entry | None] = []
             for group in self.get_entries(recursive=True,
                                           title='.*',
                                           regex=True):
@@ -114,7 +112,7 @@ class KeePassEntries(LibraryComponent):
                              flags: RegExpFlags | None = None,
                              group: Group | None = None,
                              history: bool | None = False,
-                             first: bool | None = False) -> List[Entry | None]:
+                             first: bool | None = False) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given ``title``.\n
 
         See `Get Entries` for more details about optional arguments.
@@ -129,7 +127,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_entries: List[Entry | None] = []
+            return_entries: list[Entry | None] = []
             return_entries = self.get_entries(title=title,
                                               regex=regex,
                                               flags=flags,
@@ -145,7 +143,7 @@ class KeePassEntries(LibraryComponent):
                                 flags: RegExpFlags | None = None,
                                 group: Group | None = None,
                                 history: bool | None = False,
-                                first: bool | None = False) -> List[Entry | None]:
+                                first: bool | None = False) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given ``username``.\n
 
         See `Get Entries` for more details about optional arguments.
@@ -156,7 +154,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_entries: List[Entry | None] = []
+            return_entries: list[Entry | None] = []
             return_entries = self.get_entries(username=username,
                                               regex=regex,
                                               flags=flags,
@@ -172,7 +170,7 @@ class KeePassEntries(LibraryComponent):
                                 flags: RegExpFlags | None = None,
                                 group: Group | None = None,
                                 history: bool | None = False,
-                                first: bool | None = False) -> List[Entry | None]:
+                                first: bool | None = False) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given ``password``.\n
 
         See `Get Entries` for more details about optional arguments.
@@ -183,7 +181,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_entries: List[Entry | None] = []
+            return_entries: list[Entry | None] = []
             return_entries = self.get_entries(password=password,
                                               regex=regex,
                                               flags=flags,
@@ -199,7 +197,7 @@ class KeePassEntries(LibraryComponent):
                            flags: RegExpFlags | None = None,
                            group: Group | None = None,
                            history: bool | None = False,
-                           first: bool | None = False) -> List[Entry | None]:
+                           first: bool | None = False) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given ``url``.\n
 
         See `Get Entries` for more details about optional arguments.
@@ -210,7 +208,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_entries: List[Entry | None] = []
+            return_entries: list[Entry | None] = []
             return_entries = self.get_entries(url=url,
                                               regex=regex,
                                               flags=flags,
@@ -226,7 +224,7 @@ class KeePassEntries(LibraryComponent):
                              flags: RegExpFlags | None = None,
                              group: Group | None = None,
                              history: bool | None = False,
-                             first: bool | None = False) -> List[Entry | None]:
+                             first: bool | None = False) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given ``notes``.\n
 
         See `Get Entries` for more details about optional arguments.
@@ -237,7 +235,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_entries: List[Entry | None] = []
+            return_entries: list[Entry | None] = []
             return_entries = self.get_entries(notes=notes,
                                               regex=regex,
                                               flags=flags,
@@ -255,7 +253,7 @@ class KeePassEntries(LibraryComponent):
                             flags: RegExpFlags | None = None,
                             group: Group | None = None,
                             history: bool | None = False,
-                            first: bool | None = False) -> List[Entry | None]:
+                            first: bool | None = False) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given ``path``.\n
 
         See `Get Entries` for more details about optional arguments.
@@ -268,7 +266,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_entries: List[Entry | None] = []
+            return_entries: list[Entry | None] = []
             return_entries = self.get_entries(path=path,
                                               regex=regex,
                                               flags=flags,
@@ -284,7 +282,7 @@ class KeePassEntries(LibraryComponent):
                             flags: RegExpFlags | None = None,
                             group: Group | None = None,
                             history: bool | None = False,
-                            first: bool | None = False) -> List[Entry | None]:
+                            first: bool | None = False) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given ``uuid``.\n
 
         See `Get Entries` for more details about optional arguments.
@@ -295,7 +293,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_entries: List[Entry | None] = []
+            return_entries: list[Entry | None] = []
             return_entries = self.get_entries(uuid=uuid,
                                               regex=regex,
                                               flags=flags,
@@ -306,12 +304,12 @@ class KeePassEntries(LibraryComponent):
 
     @keyword(tags=("Getter", "Entries"))
     def get_entries_by_string(self,
-                              string: Dict[str, str],
+                              string: dict[str, str],
                               regex: bool | None = False,
                               flags: RegExpFlags | None = None,
                               group: Group | None = None,
                               history: bool | None = False,
-                              first: bool | None = False) -> List[Entry | None]:
+                              first: bool | None = False) -> list[Entry | None]:
         """Return a list of entries in the open KeePass database matching the given ``string``.\n
 
         See `Get Entries` for more details about optional arguments.
@@ -333,7 +331,7 @@ class KeePassEntries(LibraryComponent):
         if self.database is None:
             raise DatabaseNotOpened('No KeePass Database Opened.')
         else:
-            return_entries: List[Entry | None] = []
+            return_entries: list[Entry | None] = []
             return_entries = self.get_entries(string=string,
                                               regex=regex,
                                               flags=flags,
