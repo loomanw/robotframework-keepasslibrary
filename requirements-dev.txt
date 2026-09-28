@@ -2,6 +2,7 @@
 flake8 >= 7.4.1
 pytest >= 9.1.1
 invoke >= 3.0.3
+mypy >= 2.3.1
 
 # Requirement needed for robotframework
 robotframework-robocop >= 9.1.0,<10.0.0

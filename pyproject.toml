@@ -45,6 +45,7 @@ Issues = "https://github.com/loomanw/robotframework-keepasslibrary/issues"
 [dependency-groups]
 dev = [
     "flake8>=7.4.1",
+    "mypy>=2.3.1",
     "pytest>=9.1.1",
     "robotframework-robocop>=9.1.0,<10.0.0",
     "invoke>=3.0.3",
@@ -121,4 +122,6 @@ disallow_untyped_defs = true
 follow_untyped_imports = true
 exclude = [
     "^tasks\\.py$",  # TOML's double-quoted strings require escaping backslashes
+    "build",
+    ".venv",
 ]
