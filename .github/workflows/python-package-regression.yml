@@ -67,9 +67,6 @@ jobs:
         - os: ubuntu-latest
           python-version: "3.12"
           robotframework-version: "6.1.1"
-        - os: ubuntu-latest
-          python-version: "3.10"                
-          robotframework-version: "5.0.1"
     runs-on: ${{ matrix.os }}
     name: A test ${{ matrix.os }} - Python ${{ matrix.python-version }} - Robot Framework ${{ matrix.robotframework-version }}
     steps:

@@ -25,8 +25,9 @@ See [keyword documentation](https://loomanw.github.io/robotframework-keepasslibr
 ### Installation
 The recommended approach to install KeePassLibrary, regardless the version, is using  [pip](http://pip-installer.org/).
 
-KeePass Library requires;
-- Python 3.10 or newer. The lastest versions that supports Python 3.8 and 3.9 is [KeePass Library 0.13.0](https://github.com/loomanw/robotframework-keepasslibrary/tree/v0.13.0#readme)
+KeePass Library requires: Python 3.10 or newer, Robot Framework 6.1.1 or newer:
+- The lastest versions that supports Python 3.8 and 3.9 is [KeePass Library 0.13.0](https://github.com/loomanw/robotframework-keepasslibrary/tree/v0.13.0#readme)
+- The lastest versions that supports Robot Framework 6.1.1 is [KeePass Library 0.13.0](https://github.com/loomanw/robotframework-keepasslibrary/tree/v0.13.0#readme)
 
 Install (or upgrade) the latest KeePassLibrary version:
 
@@ -55,7 +56,7 @@ Get KeePass Database Entry
 
 ---
 ### Versions:
- - `0.14.0` Dropped Python 3.8 and 3.9 support, refactoring [PEP604](https://peps.python.org/pep-0604/), update dependency
+ - `0.14.0` Dropped Python 3.8 and 3.9 support, dropped Robot Framework 5.1.1 support, refactoring [PEP604](https://peps.python.org/pep-0604/), update dependency
  - `0.13.0` Updated supported Robot Framework, Python and dependency versions
  - `0.12.0` New keywords, Robot Framework 7.4 secret variable support
  - `0.11.0` Updated supported Python versions to include Python 3.14, Updated dependencies, refactoring for deprecated pykeepass functions
