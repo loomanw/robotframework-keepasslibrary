@@ -10,15 +10,13 @@ authors = [
 ]
 description = "Robot Framework library for working with KeePass Database"
 readme = "README.md"
-requires-python = ">=3.8, <3.16"
+requires-python = ">=3.10, <3.16"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
