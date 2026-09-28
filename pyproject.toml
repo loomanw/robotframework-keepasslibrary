@@ -54,7 +54,7 @@ build = [
     "twine>=6.2.0",
     "wheel>=0.48.0",
     "setuptools>=84.0.0",
-    "build>=1.4.2",
+    "build>=1.6.1",
     "check-wheel-contents >= 0.6.3"
 ]
 dev-build = [
