@@ -10,8 +10,8 @@ rellu >= 2.0.1
 # Requirements needed when generating releases. 
 twine >= 6.2.0
 wheel >= 0.46.3
-setuptools >= 82.0.1
-build >=  1.4.2
+setuptools >= 84.0.0
+build >=  1.6.1
 check-wheel-contents >= 0.6.3
 
 # Include normal dependencies from requirements.txt. Makes it possible to use
