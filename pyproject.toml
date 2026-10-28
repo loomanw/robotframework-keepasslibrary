@@ -29,14 +29,14 @@ classifiers = [
     "Topic :: Software Development :: Testing",
     "Framework :: Robot Framework",
     "Framework :: Robot Framework :: Library"
-    ]
+]
 
 dependencies = [
     "pykeepass==4.2.0",
     "typing_extensions>=4.16.0",
     "robotframework>=6.1.1",
     "robotframework-pythonlibcore>=4.6.0"
-    ]
+]
 
 [project.urls]
 Homepage = "https://github.com/loomanw/robotframework-keepasslibrary"
