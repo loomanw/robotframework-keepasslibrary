@@ -10,6 +10,7 @@ Most important enhancements
 - Refactoring Optional & Union with | PEP604
 - Bump dependency: typing_extensions
 - Bump dependency: robotframework-pythonlibcore
+- Bump pipeline: python 3.14 to 3.15
 
 Changed keywords
 ----------------
