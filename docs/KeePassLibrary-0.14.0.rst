@@ -11,6 +11,7 @@ Most important enhancements
 - Bump dependency: typing_extensions
 - Bump dependency: robotframework-pythonlibcore
 - Bump pipeline: python 3.14 to 3.15
+- Bump pipeline: robotframework 7.5.0 to 7.5.1
 
 Changed keywords
 ----------------
