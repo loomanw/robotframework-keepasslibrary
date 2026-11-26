@@ -44,7 +44,6 @@ Issues = "https://github.com/loomanw/robotframework-keepasslibrary/issues"
 
 [dependency-groups]
 dev = [
-    "flake8>=7.4.1",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",

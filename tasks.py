@@ -106,8 +106,8 @@ def print_version(ctx) -> None:
 
 @task
 def lint(ctx) -> None:
-    """Runs flake8 for project Python code."""
-    ctx.run("flake8 --config .flake8 tasks.py src/ atests/ utests/")
+    """Runs ruff for project."""
+    ctx.run("ruff check")
 
 
 @task
