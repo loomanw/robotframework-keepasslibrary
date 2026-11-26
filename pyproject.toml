@@ -47,7 +47,7 @@ dev = [
     "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
-    "robotframework-robocop>=9.1.0,<10.0.0",
+    "robotframework-robocop>=9.4.0,<10.0.0",
     "invoke>=3.0.3",
     "rellu>=2.0.2"
 ]

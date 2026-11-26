@@ -5,7 +5,7 @@ mypy >= 2.4.1
 ruff >= 0.17.6
 
 # Requirement needed for robotframework
-robotframework-robocop >= 9.1.0,<10.0.0
+robotframework-robocop >= 9.4.0,<10.0.0
 rellu >= 2.0.2
 
 # Requirements needed when generating releases. 
